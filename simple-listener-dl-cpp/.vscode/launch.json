@@ -1,0 +1,41 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+      {
+          // Start the listener and connect GDB to a remote gdbserver.
+          "name": "Ros C++ GDB Attach (Remote)",
+          "type": "cppdbg",
+          "request": "launch",
+          // Executable produced by the ROS package build.
+          "program": "${workspaceFolder}/build/app/listener",
+          // Connect to the gdbserver listening on localhost port 3000.
+          "miDebuggerServerAddress": "localhost:3000",
+          "miDebuggerPath": "/usr/bin/gdb",
+          "MIMode": "gdb",
+          "cwd": "${workspaceFolder}",
+          // Translate the source path inside the container to this local workspace.
+          "sourceFileMap": {
+                "/workspace/tutorial/simple-listener-dl-cpp": "${workspaceFolder}"
+        }
+      },
+      {
+            // Start the listener locally with the ROS environment loaded by the GDB wrapper.
+            "name": "Ros Build Environment (local)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/app/listener",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "MIMode": "gdb",
+            // The wrapper loads install/setup.bash before starting GDB.
+            "miDebuggerPath": "${workspaceFolder}/.vscode/gdb-wrapper.sh",
+            // Pass the workspace folder to the wrapper as its first argument.
+            "miDebuggerArgs": "${workspaceFolder}"
+      }
+    ]
+}
