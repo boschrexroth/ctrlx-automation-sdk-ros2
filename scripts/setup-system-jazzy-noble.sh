@@ -79,12 +79,18 @@ echo "-- Install ROS 2 packages"
 # Refresh package index (now includes the ROS 2 repo) and upgrade existing packages
 sudo apt update && sudo apt upgrade -y
 
+echo "-- Install ROS 2 ros-jazzy-ros-base"
 ## ROS-Base Install (Bare Bones): Communication libraries, message packages, command line tools. No GUI tools.
 sudo apt install -y ros-jazzy-ros-base
 
+echo "-- Install ROS 2 ros-dev-tools"
 ## Development tools: Compilers and other tools to build ROS packages
 sudo apt install -y ros-dev-tools
 
+echo "-- Initialize rosdep"
+sudo rosdep init
+
+echo "-- Update rosdep"
 # Update rosdep's local cache of package dependency information
 rosdep update
 

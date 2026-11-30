@@ -3,5 +3,6 @@
     "files.associations": {
         "functional": "cpp",
         "new": "cpp"
-    }
+    },
+    "cmake.sourceDirectory": "/home/boschrexroth/git/github.ctrlx-automation-sdk-ros2/simple-listener-dl-cpp/src/app"
 }

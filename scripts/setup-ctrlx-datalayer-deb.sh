@@ -8,7 +8,7 @@
 # Exit immediately if a command exits with a non-zero status.
 #set -e
 
-ROOT_DIR=$(git rev-parse --show-toplevel)
+ROOT_DIR="${ROOT_DIR:-$(git rev-parse --show-toplevel)}"
 
 echo "rootdir=$ROOT_DIR"
 
@@ -18,10 +18,12 @@ rm -rf "${ROOT_DIR}"/deb
 source "${ROOT_DIR}"/scripts/install-ctrlx-datalayer-deb.sh "${1}"
 pushd "${ROOT_DIR}"/deb || return
 
-  sudo apt-get install -y dpkg-dev
+  sudo apt-get install -y dpkg-dev gzip
 
 # Install debian package locally so that 'apt-get install' will find it (for building sample project snaps)
   dpkg-scanpackages -m . >Packages
+  # Compress the Packages file to Packages.gz for APT, fix 'Err:3 file:/workspace/deb ./ Packages'
+  gzip -c Packages > Packages.gz
 
 # Add package to sources list
   full_path=$(pwd)

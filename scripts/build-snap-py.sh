@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-ROOT_DIR=$(git rev-parse --show-toplevel)
+ROOT_DIR="${ROOT_DIR:-$(git rev-parse --show-toplevel)}"
 # shellcheck source=/dev/null
 source "${ROOT_DIR}"/scripts/colcon-build.sh
 

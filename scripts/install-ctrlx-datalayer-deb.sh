@@ -8,7 +8,7 @@ SDK_RELEASE_VERSION=${1:-4.6.0}
 TMP_DEBS="/tmp/deb"
 GITHUB_TOKEN_LOCAL=${GITHUB_TOKEN:-}
 
-ROOT_DIR=$(git rev-parse --show-toplevel)
+ROOT_DIR="${ROOT_DIR:-$(git rev-parse --show-toplevel)}"
 
 rm -rf "${ROOT_DIR}"/deb
 mkdir -p "${ROOT_DIR}"/deb
